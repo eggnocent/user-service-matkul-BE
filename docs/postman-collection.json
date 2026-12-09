@@ -1,0 +1,380 @@
+{
+  "info": {
+    "name": "Praktikum BED 08 - E-Commerce Microservices",
+    "description": "Koleksi request untuk mengambil screenshot laporan praktikum. Jalankan user-service (3001) dan product-service (3002) terlebih dahulu.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "userBaseUrl",
+      "value": "http://localhost:3001"
+    },
+    {
+      "key": "productBaseUrl",
+      "value": "http://localhost:3002"
+    }
+  ],
+  "item": [
+    {
+      "name": "User Service",
+      "item": [
+        {
+          "name": "01 - List Users (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{userBaseUrl}}/users",
+              "host": ["{{userBaseUrl}}"],
+              "path": ["users"]
+            }
+          }
+        },
+        {
+          "name": "02 - Create User (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Andi\",\n  \"email\": \"andi@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{userBaseUrl}}/users",
+              "host": ["{{userBaseUrl}}"],
+              "path": ["users"]
+            }
+          }
+        },
+        {
+          "name": "03 - Duplicate Email (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Andi Lain\",\n  \"email\": \"ANDI@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{userBaseUrl}}/users",
+              "host": ["{{userBaseUrl}}"],
+              "path": ["users"]
+            }
+          }
+        },
+        {
+          "name": "04 - Validation Error (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Andi\",\n  \"email\": \"invalid-email\",\n  \"password\": \"123\"\n}"
+            },
+            "url": {
+              "raw": "{{userBaseUrl}}/users",
+              "host": ["{{userBaseUrl}}"],
+              "path": ["users"]
+            }
+          }
+        },
+        {
+          "name": "05 - Not Found (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{userBaseUrl}}/users/999",
+              "host": ["{{userBaseUrl}}"],
+              "path": ["users", "999"]
+            }
+          }
+        },
+        {
+          "name": "06 - Update tanpa role (403)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Andi Wijaya\"\n}"
+            },
+            "url": {
+              "raw": "{{userBaseUrl}}/users/2",
+              "host": ["{{userBaseUrl}}"],
+              "path": ["users", "2"]
+            }
+          }
+        },
+        {
+          "name": "07 - Update dengan admin (200)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-user-role",
+                "value": "admin"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Andi Wijaya\"\n}"
+            },
+            "url": {
+              "raw": "{{userBaseUrl}}/users/2",
+              "host": ["{{userBaseUrl}}"],
+              "path": ["users", "2"]
+            }
+          }
+        },
+        {
+          "name": "08 - Login (200 + token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"admin12345\"\n}"
+            },
+            "url": {
+              "raw": "{{userBaseUrl}}/auth/login",
+              "host": ["{{userBaseUrl}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "09 - Login password salah (401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"salah-password\"\n}"
+            },
+            "url": {
+              "raw": "{{userBaseUrl}}/auth/login",
+              "host": ["{{userBaseUrl}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "10 - Delete User admin (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "x-user-role",
+                "value": "admin"
+              }
+            ],
+            "url": {
+              "raw": "{{userBaseUrl}}/users/3",
+              "host": ["{{userBaseUrl}}"],
+              "path": ["users", "3"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Product Service",
+      "item": [
+        {
+          "name": "11 - List Products (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{productBaseUrl}}/products",
+              "host": ["{{productBaseUrl}}"],
+              "path": ["products"]
+            }
+          }
+        },
+        {
+          "name": "12 - Filter category + minPrice (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{productBaseUrl}}/products?category=electronics&minPrice=100000",
+              "host": ["{{productBaseUrl}}"],
+              "path": ["products"],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "electronics"
+                },
+                {
+                  "key": "minPrice",
+                  "value": "100000"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "13 - Create Product createdBy=2 (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Keyboard\",\n  \"slug\": \"keyboard\",\n  \"price\": 500000,\n  \"stock\": 25,\n  \"category\": \"electronics\",\n  \"createdBy\": 2\n}"
+            },
+            "url": {
+              "raw": "{{productBaseUrl}}/products",
+              "host": ["{{productBaseUrl}}"],
+              "path": ["products"]
+            }
+          }
+        },
+        {
+          "name": "14 - Create Product user tidak ada (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Mouse\",\n  \"slug\": \"mouse\",\n  \"price\": 150000,\n  \"stock\": 10,\n  \"createdBy\": 999\n}"
+            },
+            "url": {
+              "raw": "{{productBaseUrl}}/products",
+              "host": ["{{productBaseUrl}}"],
+              "path": ["products"]
+            }
+          }
+        },
+        {
+          "name": "15 - Duplicate Slug (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Keyboard Lain\",\n  \"slug\": \"keyboard\",\n  \"price\": 100000,\n  \"stock\": 1\n}"
+            },
+            "url": {
+              "raw": "{{productBaseUrl}}/products",
+              "host": ["{{productBaseUrl}}"],
+              "path": ["products"]
+            }
+          }
+        },
+        {
+          "name": "16 - Validation Error (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Gratis\",\n  \"slug\": \"Gratis!\",\n  \"price\": 0,\n  \"stock\": -1\n}"
+            },
+            "url": {
+              "raw": "{{productBaseUrl}}/products",
+              "host": ["{{productBaseUrl}}"],
+              "path": ["products"]
+            }
+          }
+        },
+        {
+          "name": "17 - Not Found (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{productBaseUrl}}/products/999",
+              "host": ["{{productBaseUrl}}"],
+              "path": ["products", "999"]
+            }
+          }
+        },
+        {
+          "name": "18 - Delete tanpa role (403)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{productBaseUrl}}/products/2",
+              "host": ["{{productBaseUrl}}"],
+              "path": ["products", "2"]
+            }
+          }
+        },
+        {
+          "name": "19 - Delete dengan admin (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "x-user-role",
+                "value": "admin"
+              }
+            ],
+            "url": {
+              "raw": "{{productBaseUrl}}/products/2",
+              "host": ["{{productBaseUrl}}"],
+              "path": ["products", "2"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -9,6 +9,8 @@ Dua microservice NestJS independen untuk studi kasus **sistem e-commerce sederha
 
 Keduanya berjalan sebagai proses terpisah dan hanya berkomunikasi lewat HTTP.
 
+Repository: <https://github.com/eggnocent/user-service-matkul-BE> (branch `master`).
+
 ## Struktur repository
 
 ```text

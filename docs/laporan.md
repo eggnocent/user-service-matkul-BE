@@ -609,7 +609,8 @@ dan 3002.
 | 23 | Hapus produk (admin) | `DELETE /products/2` | 204 | 204 | Lulus |
 | 24 | User Service tidak dapat dihubungi | `POST /products` + service mati | 503 | 503 | Lulus |
 
-Transkrip lengkap request/response ada di `docs/testing-evidence.md`.
+Transkrip lengkap request/response ada di `docs/testing-evidence.md`. Koleksi
+request untuk Postman tersedia di `docs/postman-collection.json`.
 
 ### 4.3 Bukti Response
 
@@ -771,8 +772,8 @@ Cakupan automated test:
 
 ### A. Repository
 
-- URL: `[https://github.com/eggnocent/praktikum-bed-08]` (public)
-- Branch: `main`
+- URL: <https://github.com/eggnocent/user-service-matkul-BE> (public)
+- Branch: `master`
 
 ### B. Cara Menjalankan
 
