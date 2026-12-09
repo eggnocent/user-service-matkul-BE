@@ -1,0 +1,138 @@
+# Koleksi request untuk VS Code "REST Client" atau JetBrains HTTP Client.
+# Jalankan user-service (3001) dan product-service (3002) lebih dulu.
+# Urutkan dari atas: request Create User harus dijalankan sebelum request
+# yang memakai /users/2, karena data in-memory dimulai dari nol.
+
+### 4.5 List users (200)
+GET http://localhost:3001/users
+
+### 4.2 Create user (201)
+POST http://localhost:3001/users
+Content-Type: application/json
+
+{
+  "name": "Andi",
+  "email": "andi@example.com",
+  "password": "password123"
+}
+
+### 409 Duplicate email (409)
+POST http://localhost:3001/users
+Content-Type: application/json
+
+{
+  "name": "Andi Lain",
+  "email": "ANDI@example.com",
+  "password": "password123"
+}
+
+### 4.3 Validation error (400)
+POST http://localhost:3001/users
+Content-Type: application/json
+
+{
+  "name": "Andi",
+  "email": "invalid-email",
+  "password": "123"
+}
+
+### 4.4 User not found (404)
+GET http://localhost:3001/users/999
+
+### 4.6 Login (200)
+POST http://localhost:3001/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "admin12345"
+}
+
+### 401 Login wrong password (401)
+POST http://localhost:3001/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "salah-password"
+}
+
+### 4.7 Update without role (403)
+PUT http://localhost:3001/users/2
+Content-Type: application/json
+
+{
+  "name": "Andi Wijaya"
+}
+
+### 4.7 Update with admin role (200)
+PUT http://localhost:3001/users/2
+Content-Type: application/json
+x-user-role: admin
+
+{
+  "name": "Andi Wijaya"
+}
+
+### 4.8 Filter products (200)
+GET http://localhost:3002/products?category=electronics&minPrice=100000
+
+### 400 Invalid minPrice (400)
+GET http://localhost:3002/products?minPrice=abc
+
+### 4.9 Create product, createdBy=2 (201)
+POST http://localhost:3002/products
+Content-Type: application/json
+
+{
+  "name": "Keyboard",
+  "slug": "keyboard",
+  "price": 500000,
+  "stock": 25,
+  "category": "electronics",
+  "createdBy": 2
+}
+
+### 4.9 Create product, createdBy=999 (400)
+POST http://localhost:3002/products
+Content-Type: application/json
+
+{
+  "name": "Mouse",
+  "slug": "mouse",
+  "price": 150000,
+  "stock": 10,
+  "createdBy": 999
+}
+
+### 409 Duplicate slug (409)
+POST http://localhost:3002/products
+Content-Type: application/json
+
+{
+  "name": "Keyboard Lain",
+  "slug": "keyboard",
+  "price": 100000,
+  "stock": 1
+}
+
+### 400 Invalid product payload (400)
+POST http://localhost:3002/products
+Content-Type: application/json
+
+{
+  "name": "Gratis",
+  "slug": "Gratis!",
+  "price": 0,
+  "stock": -1
+}
+
+### 404 Product not found (404)
+GET http://localhost:3002/products/999
+
+### 4.10 Delete without role (403)
+DELETE http://localhost:3002/products/2
+
+### 4.10 Delete with admin (204)
+DELETE http://localhost:3002/products/2
+x-user-role: admin
