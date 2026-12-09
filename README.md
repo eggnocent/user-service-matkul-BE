@@ -169,6 +169,22 @@ Hasil terakhir:
 
 Semua lulus. Transkrip pengujian manual ada di `docs/testing-evidence.md`.
 
+### Screenshot laporan
+
+Screenshot untuk laporan sudah tersedia di `docs/screenshots/` dan sudah
+dipasang di `docs/laporan.md`. Screenshot dibuat headless dari output cURL
+asli. Untuk membuat ulang:
+
+```bash
+source ~/.nvm/nvm.sh && nvm use 22
+python3 docs/tools/make_screenshots.py
+```
+
+Skrip itu mem-build kedua service, menjalankan test, menyalakan kedua service,
+menjalankan skenario cURL, lalu merender PNG. Kebutuhan: `tree`, Pillow,
+Pygments, dan font DejaVu Sans Mono. Skrip memerlukan port 3001/3002 kosong.
+Untuk pengujian manual tanpa screenshot: `bash docs/curl-demo.sh`.
+
 ## Catatan desain
 
 1. **`category` ditambahkan ke product.** Modul meminta filter

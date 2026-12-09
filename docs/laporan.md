@@ -239,10 +239,9 @@ praktikum-bed-08/
     └── test/app.e2e-spec.ts
 ```
 
-> 📷 **Screenshot 3.1** — Struktur direktori kedua service (tampilan file
-> explorer/`tree` di editor).
->
-> `[Tempelkan screenshot di sini]`
+![Screenshot 3.1 — Struktur direktori](screenshots/3.1-struktur-direktori.png)
+
+*Gambar 3.1 — Struktur direktori kedua service (`tree -L 3`, tanpa `node_modules`/`dist`).*
 
 ### 3.2 Konfigurasi Validation Pipe Global
 
@@ -356,10 +355,17 @@ export class UserResponseDto {
 }
 ```
 
-> 📷 **Screenshot 3.2** — Kode DTO dengan decorator validasi (`create-user.dto.ts`,
-> `create-product.dto.ts`, `user-response.dto.ts`).
->
-> `[Tempelkan screenshot di sini]`
+![Screenshot 3.2a — CreateUserDto](screenshots/3.2-dto-create-user.png)
+
+*Gambar 3.2a — `create-user.dto.ts` dengan decorator validasi.*
+
+![Screenshot 3.2b — UserResponseDto](screenshots/3.2-dto-user-response.png)
+
+*Gambar 3.2b — `user-response.dto.ts` hanya mengekspos field aman.*
+
+![Screenshot 3.2c — CreateProductDto](screenshots/3.2-dto-create-product.png)
+
+*Gambar 3.2c — `create-product.dto.ts` dengan aturan slug, harga, dan stok.*
 
 ### 3.4 Controller dan Decorator
 
@@ -405,10 +411,13 @@ findAll(@Query() query: QueryProductsDto): Promise<ProductResponseDto[]> {
 }
 ```
 
-> 📷 **Screenshot 3.3** — Controller dengan decorator routing dan ekstraksi data
-> (`users.controller.ts`, `products.controller.ts`).
->
-> `[Tempelkan screenshot di sini]`
+![Screenshot 3.3a — UsersController](screenshots/3.3-controller-users.png)
+
+*Gambar 3.3a — `users.controller.ts`.*
+
+![Screenshot 3.3b — ProductsController](screenshots/3.3-controller-products.png)
+
+*Gambar 3.3b — `products.controller.ts` dengan `@Query()`.*
 
 ### 3.5 Interceptor
 
@@ -479,10 +488,17 @@ export class RolesGuard implements CanActivate {
 }
 ```
 
-> 📷 **Screenshot 3.4** — Kode `TransformInterceptor`, `LoggingInterceptor`, dan
-> `RolesGuard`.
->
-> `[Tempelkan screenshot di sini]`
+![Screenshot 3.4a — TransformInterceptor](screenshots/3.4-interceptor-transform.png)
+
+*Gambar 3.4a — `transform.interceptor.ts`.*
+
+![Screenshot 3.4b — LoggingInterceptor](screenshots/3.4-interceptor-logging.png)
+
+*Gambar 3.4b — `logging.interceptor.ts`.*
+
+![Screenshot 3.4c — RolesGuard](screenshots/3.4-guard-roles.png)
+
+*Gambar 3.4c — `roles.guard.ts`.*
 
 ### 3.7 Komunikasi Antar-Service
 
@@ -546,10 +562,9 @@ Service, pengujian, dan dokumentasi.
 git log --oneline
 ```
 
-> 📷 **Screenshot 3.5** — Riwayat commit Git (`git log --oneline` atau tampilan
-> history di GitHub).
->
-> `[Tempelkan screenshot di sini]`
+![Screenshot 3.5 — Riwayat commit](screenshots/3.5-git-log.png)
+
+*Gambar 3.5 — Riwayat commit (`git log --oneline --graph --decorate`).*
 
 ### 3.10 Catatan Penyimpangan dari Modul
 
@@ -714,29 +729,74 @@ Cakupan automated test:
 - E2E: seluruh status code dan bentuk response di atas, termasuk guard dan
   login.
 
-> 📷 **Screenshot 4.1** — Hasil `npm test` dan `npm run test:e2e` pada kedua
-> service (semua test lulus).
->
-> `[Tempelkan screenshot di sini]`
+![Screenshot 4.1a — Test user-service](screenshots/4.1-test-user-service.png)
 
-### 4.5 Daftar Screenshot untuk Laporan
+*Gambar 4.1a — Hasil `npm test` (21 test) dan `npm run test:e2e` (11 test) pada
+user-service.*
 
-| Kode | Isi |
-| --- | --- |
-| 3.1 | Struktur direktori `user-service` dan `product-service` |
-| 3.2 | DTO dengan decorator validasi |
-| 3.3 | Controller dengan decorator routing |
-| 3.4 | `TransformInterceptor`, `LoggingInterceptor`, `RolesGuard` |
-| 3.5 | Riwayat commit Git |
-| 4.1 | Hasil automated test |
-| 4.2 | Postman/cURL: create user 201 |
-| 4.3 | Postman/cURL: validasi gagal 400 |
-| 4.4 | Postman/cURL: 404 Not Found |
-| 4.5 | Postman/cURL: response dengan `TransformInterceptor` |
-| 4.6 | Postman/cURL: login 200 + token |
-| 4.7 | Postman/cURL: guard 403 lalu 200 dengan header admin |
-| 4.8 | Postman/cURL: filter produk |
-| 4.9 | Postman/cURL: inter-service call (`createdBy` valid dan tidak valid) |
+![Screenshot 4.1b — Test product-service](screenshots/4.1-test-product-service.png)
+
+*Gambar 4.1b — Hasil `npm test` (24 test) dan `npm run test:e2e` (12 test) pada
+product-service.*
+
+### 4.5 Bukti Screenshot Pengujian Manual
+
+Seluruh gambar di bawah dihasilkan dari eksekusi cURL yang sebenarnya terhadap
+kedua service yang berjalan. Skrip reproduksinya ada di `docs/curl-demo.sh`,
+sedangkan generator screenshot ada di `docs/tools/make_screenshots.py`.
+
+![Screenshot 4.2 — Create user 201](screenshots/4.2-create-user.png)
+
+*Gambar 4.2 — `POST /users` berhasil, status 201.*
+
+![Screenshot 4.3 — Validasi gagal 400](screenshots/4.3-validation-error.png)
+
+*Gambar 4.3 — Validasi gagal, status 400 dengan pesan per field.*
+
+![Screenshot 4.4 — 404 Not Found](screenshots/4.4-not-found.png)
+
+*Gambar 4.4 — User tidak ditemukan, status 404.*
+
+![Screenshot 4.5 — Envelope TransformInterceptor](screenshots/4.5-transform-response.png)
+
+*Gambar 4.5 — Format response konsisten dari `TransformInterceptor`.*
+
+![Screenshot 4.6 — Login](screenshots/4.6-login.png)
+
+*Gambar 4.6 — Login berhasil dan mengembalikan token simulasi.*
+
+![Screenshot 4.7a — Guard 403](screenshots/4.7-guard-403.png)
+
+*Gambar 4.7a — `PUT /users/2` tanpa header role ditolak 403.*
+
+![Screenshot 4.7b — Guard 200](screenshots/4.7-guard-200.png)
+
+*Gambar 4.7b — Request yang sama dengan `x-user-role: admin` berhasil.*
+
+![Screenshot 4.8 — Filter produk](screenshots/4.8-filter-products.png)
+
+*Gambar 4.8 — Filter `category` dan `minPrice`.*
+
+![Screenshot 4.9a — createdBy valid](screenshots/4.9-inter-service-ok.png)
+
+*Gambar 4.9a — Produk dibuat dengan `createdBy: 2` yang valid.*
+
+![Screenshot 4.9b — createdBy tidak ada](screenshots/4.9-inter-service-missing.png)
+
+*Gambar 4.9b — `createdBy: 999` ditolak 400 oleh hasil validasi User Service.*
+
+![Screenshot 4.9c — Log User Service](screenshots/4.9-inter-service-log.png)
+
+*Gambar 4.9c — Log User Service menunjukkan panggilan `GET /users/2 200` dari
+Product Service.*
+
+![Screenshot 4.10a — Delete 403](screenshots/4.10-delete-403.png)
+
+*Gambar 4.10a — `DELETE /products/2` tanpa role ditolak 403.*
+
+![Screenshot 4.10b — Delete 204](screenshots/4.10-delete-204.png)
+
+*Gambar 4.10b — Delete dengan role admin mengembalikan 204 tanpa body.*
 
 ---
 
