@@ -239,9 +239,13 @@ praktikum-bed-08/
     └── test/app.e2e-spec.ts
 ```
 
-![Screenshot 3.1 — Struktur direktori](screenshots/3.1-struktur-direktori.png)
+![Screenshot 3.1a — Struktur user-service](screenshots/3.1-struktur-user-service.png)
 
-*Gambar 3.1 — Struktur direktori kedua service (`tree -L 3`, tanpa `node_modules`/`dist`).*
+*Gambar 3.1a — Struktur direktori `user-service`.*
+
+![Screenshot 3.1b — Struktur product-service](screenshots/3.1-struktur-product-service.png)
+
+*Gambar 3.1b — Struktur direktori `product-service`.*
 
 ### 3.2 Konfigurasi Validation Pipe Global
 

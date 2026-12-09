@@ -257,25 +257,25 @@ def main() -> None:
         run(["npm", "run", "build"], BASE / service, env)
 
     # ---------- screenshot kode & struktur ----------
-    tree = run(
-        [
-            "tree",
-            "-a",
-            "-L",
-            "3",
-            "-I",
-            "node_modules|dist|*.tsbuildinfo|package-lock.json|.git",
-            "user-service",
-            "product-service",
-        ],
-        BASE,
-        env,
-    )
-    render_terminal(
-        tree.rstrip("\n").split("\n"),
-        "Terminal — struktur direktori",
-        OUT / "3.1-struktur-direktori.png",
-    )
+    for service in ("user-service", "product-service"):
+        tree = run(
+            [
+                "tree",
+                "-a",
+                "-L",
+                "3",
+                "-I",
+                "node_modules|dist|*.tsbuildinfo|package-lock.json|.git",
+                service,
+            ],
+            BASE,
+            env,
+        )
+        render_terminal(
+            tree.rstrip("\n").split("\n"),
+            f"Terminal — struktur direktori {service}",
+            OUT / f"3.1-struktur-{service}.png",
+        )
 
     render_editor(
         BASE / "user-service/src/users/dto/create-user.dto.ts",

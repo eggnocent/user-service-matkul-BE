@@ -185,6 +185,19 @@ menjalankan skenario cURL, lalu merender PNG. Kebutuhan: `tree`, Pillow,
 Pygments, dan font DejaVu Sans Mono. Skrip memerlukan port 3001/3002 kosong.
 Untuk pengujian manual tanpa screenshot: `bash docs/curl-demo.sh`.
 
+### Laporan PDF
+
+`docs/laporan.pdf` dihasilkan dari `docs/laporan.md` (termasuk diagram Mermaid
+dan gambar). Setelah mengisi nama/NIM/kelas atau mengubah isi laporan, build
+ulang:
+
+```bash
+python3 docs/tools/build_pdf.py
+```
+
+Kebutuhan: Chrome/Chromium headless dan paket Python `markdown`. Skrip
+mengunduh `mermaid.min.js` sekali ke cache bila belum ada (perlu internet).
+
 ## Catatan desain
 
 1. **`category` ditambahkan ke product.** Modul meminta filter
