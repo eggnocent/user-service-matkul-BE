@@ -1,22 +1,22 @@
-# LAPORAN PRAKTIKUM BACKEND DEVELOPMENT
+<div class="cover">
+<p class="cover-title">Membangun API Microservices untuk Sistem <span class="nowrap">E-Commerce</span> dengan NestJS</p>
+<img class="cover-logo" src="assets/amikom-logo.png" alt="Logo Universitas AMIKOM Yogyakarta">
+<p class="cover-lecturer">Diampu oleh Hastari Utama, M.Cs.</p>
+<p class="cover-author-label">Disusun oleh :</p>
+<p class="cover-author">Egi Wiratama (25.01.5305)</p>
+<div class="cover-institution">
+<p>PROGRAM STUDI TEKNIK INFORMATIKA</p>
+<p>FAKULTAS ILMU KOMPUTER</p>
+<p>UNIVERSITAS AMIKOM YOGYAKARTA</p>
+<p>TAHUN 2026</p>
+</div>
+</div>
 
-## Membangun API Microservices untuk Sistem E-Commerce dengan NestJS
+<!-- TOC -->
 
-| | |
-| --- | --- |
-| **Nama** | `[Nama Mahasiswa]` |
-| **NIM** | `[NIM]` |
-| **Kelas** | `[Kelas]` |
-| **Mata Kuliah** | Backend Development (DT199) |
-| **Praktikum** | Pertemuan 8 — Decorators, DTO & Validation Pipe, Interceptors & Guards, Microservices |
-| **Judul Studi Kasus** | Membangun API Microservices untuk Sistem E-Commerce |
-| **Tanggal** | `[Tanggal Pengumpulan]` |
+# BAB I PENDAHULUAN
 
----
-
-## BAB I — PENDAHULUAN
-
-### 1.1 Latar Belakang
+## 1.1 Latar Belakang
 
 API merupakan antarmuka utama yang menghubungkan backend dengan frontend,
 aplikasi mobile, maupun sistem lain. Kualitas API tidak hanya ditentukan oleh
@@ -34,7 +34,7 @@ waktu eksekusi, serta *Guard* untuk otorisasi. Praktikum ini menerapkan
 seluruh building block tersebut pada dua service yang saling berkomunikasi
 melalui HTTP.
 
-### 1.2 Tujuan
+## 1.2 Tujuan
 
 1. Menjelaskan konsep microservices dan perbedaannya dengan monolith.
 2. Menggunakan decorator NestJS (`@Get`, `@Post`, `@Put`, `@Delete`, `@Param`,
@@ -49,7 +49,7 @@ melalui HTTP.
    microservices independen.
 9. Menguji API dengan cURL dan automated test (Vitest + Supertest).
 
-### 1.3 Ruang Lingkup
+## 1.3 Ruang Lingkup
 
 - Data disimpan **in-memory** di masing-masing service, sesuai pilihan yang
   diperbolehkan modul. Data hilang saat service di-restart.
@@ -58,11 +58,9 @@ melalui HTTP.
 - Tidak ada API Gateway; client memanggil masing-masing service secara
   langsung.
 
----
+# BAB II PERANCANGAN
 
-## BAB II — PERANCANGAN
-
-### 2.1 Arsitektur Microservices
+## 2.1 Arsitektur Microservices
 
 ```mermaid
 flowchart LR
@@ -106,7 +104,7 @@ User Service. Dengan demikian User Service tetap dapat berjalan tanpa Product
 Service, dan Product Service dapat di-deploy ulang tanpa men-deploy User
 Service.
 
-### 2.2 Alur Request
+## 2.2 Alur Request
 
 ```mermaid
 flowchart TD
@@ -148,7 +146,7 @@ Urutan eksekusi yang diterapkan:
 7. **Exception filter** menyeragamkan semua error menjadi
    `{ statusCode, message, error, path, timestamp }`.
 
-### 2.3 Rancangan Data
+## 2.3 Rancangan Data
 
 **User**
 
@@ -175,7 +173,7 @@ Urutan eksekusi yang diterapkan:
 | `createdBy` | number | opsional, harus ada di User Service |
 | `createdAt` | Date | otomatis |
 
-### 2.4 Matriks Status Code
+## 2.4 Matriks Status Code
 
 | Kebutuhan | Status | Exception |
 | --- | --- | --- |
@@ -188,11 +186,9 @@ Urutan eksekusi yang diterapkan:
 | Login gagal | 401 | `UnauthorizedException` |
 | User Service mati | 503 | `ServiceUnavailableException` |
 
----
+# BAB III IMPLEMENTASI
 
-## BAB III — IMPLEMENTASI
-
-### 3.1 Struktur Direktori
+## 3.1 Struktur Direktori
 
 ```text
 praktikum-bed-08/
@@ -247,7 +243,7 @@ praktikum-bed-08/
 
 *Gambar 3.1b — Struktur direktori `product-service`.*
 
-### 3.2 Konfigurasi Validation Pipe Global
+## 3.2 Konfigurasi Validation Pipe Global
 
 Konfigurasi yang sama dipakai oleh server dan e2e test melalui `setup-app.ts`
 agar perilaku pengujian identik dengan produksi.
@@ -270,7 +266,7 @@ export function configureApp(app: INestApplication): void {
 `main.ts` memanggil `configureApp(app)` lalu `app.listen(PORT)` dengan default
 3001 (User) dan 3002 (Product).
 
-### 3.3 DTO dengan Validasi
+## 3.3 DTO dengan Validasi
 
 ```ts
 // user-service/src/users/dto/create-user.dto.ts
@@ -371,7 +367,7 @@ export class UserResponseDto {
 
 *Gambar 3.2c — `create-product.dto.ts` dengan aturan slug, harga, dan stok.*
 
-### 3.4 Controller dan Decorator
+## 3.4 Controller dan Decorator
 
 ```ts
 // user-service/src/users/users.controller.ts (potongan)
@@ -423,7 +419,7 @@ findAll(@Query() query: QueryProductsDto): Promise<ProductResponseDto[]> {
 
 *Gambar 3.3b — `products.controller.ts` dengan `@Query()`.*
 
-### 3.5 Interceptor
+## 3.5 Interceptor
 
 ```ts
 // common/interceptors/transform.interceptor.ts (potongan)
@@ -464,7 +460,7 @@ return next.handle().pipe(
 );
 ```
 
-### 3.6 Guard
+## 3.6 Guard
 
 ```ts
 // common/guards/roles.guard.ts (potongan)
@@ -504,7 +500,7 @@ export class RolesGuard implements CanActivate {
 
 *Gambar 3.4c — `roles.guard.ts`.*
 
-### 3.7 Komunikasi Antar-Service
+## 3.7 Komunikasi Antar-Service
 
 Product Service memvalidasi `createdBy` sebelum menyimpan produk:
 
@@ -537,7 +533,7 @@ Pemanggilan dilakukan di `ProductsService.create()` dan `update()` hanya jika
 `createdBy` dikirim, sehingga pembuatan produk tanpa pemilik tidak bergantung
 pada User Service.
 
-### 3.8 Exception Filter
+## 3.8 Exception Filter
 
 `HttpExceptionFilter` global memastikan error memiliki bentuk yang konsisten
 dengan envelope sukses. Error non-HTTP ditampilkan sebagai `500 Internal server
@@ -557,7 +553,7 @@ response.status(status).json({
 });
 ```
 
-### 3.9 Riwayat Commit Git
+## 3.9 Riwayat Commit Git
 
 Commit dibuat bertahap mengikuti unit logis: scaffold, User Service, Product
 Service, pengujian, dan dokumentasi.
@@ -570,7 +566,7 @@ git log --oneline
 
 *Gambar 3.5 — Riwayat commit (`git log --oneline --graph --decorate`).*
 
-### 3.10 Catatan Penyimpangan dari Modul
+## 3.10 Catatan Penyimpangan dari Modul
 
 | Modul | Implementasi | Alasan |
 | --- | --- | --- |
@@ -582,11 +578,9 @@ git log --oneline
 | Tanpa format error global | `HttpExceptionFilter` | Bentuk error konsisten dan aman |
 | Dua proyek `nest new` terpisah | Satu repository berisi dua proyek | Satu link pengumpulan; tiap folder tetap independen |
 
----
+# BAB IV PENGUJIAN
 
-## BAB IV — PENGUJIAN
-
-### 4.1 Lingkungan Pengujian
+## 4.1 Lingkungan Pengujian
 
 | Item | Nilai |
 | --- | --- |
@@ -599,7 +593,7 @@ git log --oneline
 Kedua service dijalankan dari hasil build (`node dist/main.js`) pada port 3001
 dan 3002.
 
-### 4.2 Skenario dan Hasil
+## 4.2 Skenario dan Hasil
 
 | No | Skenario | Request | Status diharapkan | Status aktual | Hasil |
 | --- | --- | --- | --- | --- | --- |
@@ -631,7 +625,7 @@ dan 3002.
 Transkrip lengkap request/response ada di `docs/testing-evidence.md`. Koleksi
 request untuk Postman tersedia di `docs/postman-collection.json`.
 
-### 4.3 Bukti Response
+## 4.3 Bukti Response
 
 **Validasi gagal (400).** Dua aturan dilanggar sekaligus dan pesan keduanya
 dikembalikan:
@@ -706,7 +700,7 @@ dikembalikan:
 }
 ```
 
-### 4.4 Automated Test
+## 4.4 Automated Test
 
 ```bash
 # user-service
@@ -743,7 +737,7 @@ user-service.*
 *Gambar 4.1b — Hasil `npm test` (24 test) dan `npm run test:e2e` (12 test) pada
 product-service.*
 
-### 4.5 Bukti Screenshot Pengujian Manual
+## 4.5 Bukti Screenshot Pengujian Manual
 
 Seluruh gambar di bawah dihasilkan dari eksekusi cURL yang sebenarnya terhadap
 kedua service yang berjalan. Skrip reproduksinya ada di `docs/curl-demo.sh`,
@@ -802,9 +796,7 @@ Product Service.*
 
 *Gambar 4.10b — Delete dengan role admin mengembalikan 204 tanpa body.*
 
----
-
-## BAB V — KESIMPULAN
+# BAB V KESIMPULAN
 
 1. Dua microservice NestJS berhasil dibangun sebagai proyek terpisah: User
    Service pada port 3001 dan Product Service pada port 3002, masing-masing
@@ -830,16 +822,14 @@ Product Service.*
    sederhana; microservices memberi manfaat ketika service perlu di-scale atau
    di-deploy secara independen.
 
----
+# LAMPIRAN
 
-## LAMPIRAN
-
-### A. Repository
+## A. Repository
 
 - URL: <https://github.com/eggnocent/user-service-matkul-BE> (public)
 - Branch: `master`
 
-### B. Cara Menjalankan
+## B. Cara Menjalankan
 
 ```bash
 cd user-service && npm ci && npm run start:dev
@@ -848,13 +838,13 @@ cd product-service && npm ci && npm run start:dev
 
 Akun seed: `admin@example.com` / `admin12345`.
 
-### C. Perintah Pengujian
+## C. Perintah Pengujian
 
 ```bash
 npm test && npm run test:e2e && npm run lint && npm run build
 ```
 
-### D. Konfigurasi Environment
+## D. Konfigurasi Environment
 
 | Variable | Default | Service |
 | --- | --- | --- |

@@ -1,0 +1,4 @@
+
+# Python tooling (docs/tools)
+__pycache__/
+*.pyc
